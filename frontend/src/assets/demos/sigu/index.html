@@ -12,28 +12,28 @@
 
     /* ─── CSS Variables ─────────────────────────────────────── */
     :root {
-      --primary-green: #1b8000;
-      --primary-green-dark: #146300;
-      --primary-green-light: #2a9d00;
-      --primary-yellow: #f7c620;
-      --gray-50: #f9fafb;
-      --gray-100: #f3f4f6;
-      --gray-200: #e5e7eb;
-      --gray-300: #d1d5db;
-      --gray-400: #9ca3af;
-      --gray-500: #6b7280;
-      --gray-600: #4b5563;
-      --gray-700: #374151;
-      --gray-800: #1f2937;
-      --gray-900: #111827;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --error: #ef4444;
-      --info: #3b82f6;
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / .05);
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
-      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
-      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);
+      --primary-green: #1f1f1e;
+      --primary-green-dark: #333330;
+      --primary-green-light: #4a4a47;
+      --primary-yellow: #b48a1a;
+      --gray-50: #fafafa;
+      --gray-100: #f1efed;
+      --gray-200: #e9e9e7;
+      --gray-300: #d7d5d2;
+      --gray-400: #a5a29d;
+      --gray-500: #6c6a67;
+      --gray-600: #555552;
+      --gray-700: #3d3c3a;
+      --gray-800: #272624;
+      --gray-900: #1f1f1e;
+      --success: #4a8b5c;
+      --warning: #b48a1a;
+      --error: #b83a3a;
+      --info: #6c727a;
+      --shadow-sm: 0 1px 2px 0 rgb(31 31 30 / .05);
+      --shadow-md: 0 4px 6px -1px rgb(31 31 30 / .08), 0 2px 4px -2px rgb(31 31 30 / .08);
+      --shadow-lg: 0 10px 15px -3px rgb(31 31 30 / .08), 0 4px 6px -4px rgb(31 31 30 / .08);
+      --shadow-xl: 0 20px 25px -5px rgb(31 31 30 / .08), 0 8px 10px -6px rgb(31 31 30 / .08);
       --radius-sm: 4px;
       --radius-md: 8px;
       --radius-lg: 12px;
@@ -66,34 +66,35 @@
     .sidebar {
       position: fixed; left:0; top:0; bottom:0;
       width: var(--sidebar-width);
-      background: linear-gradient(180deg, var(--gray-900) 0%, #0f172a 100%);
-      color: white;
+      background: #fafafa;
+      color: var(--gray-900);
       display: flex; flex-direction:column;
       transition: width var(--transition-base);
       z-index: 100;
       box-shadow: var(--shadow-xl);
+      border-right: 1px solid var(--gray-200);
     }
     .sidebar.collapsed { width: var(--sidebar-collapsed); }
     .sidebar-header {
       padding:1.5rem; display:flex; align-items:center; gap:.75rem;
-      border-bottom:1px solid rgba(255,255,255,.1);
+      border-bottom:1px solid var(--gray-200);
     }
     .logo-icon-sidebar {
-      background: linear-gradient(135deg, var(--primary-green), var(--primary-yellow));
+      background: linear-gradient(135deg, #44413f, #1f1f1e);
       width:36px; height:36px; min-width:36px;
       display:flex; align-items:center; justify-content:center;
       border-radius:var(--radius-md); font-size:1.1rem; font-weight:800; color:white;
     }
-    .logo-text-sidebar { font-size:1.4rem; font-weight:800; color:white; letter-spacing:-.5px; white-space:nowrap; overflow:hidden; transition:opacity var(--transition-base),width var(--transition-base); }
+    .logo-text-sidebar { font-size:1.4rem; font-weight:800; color:var(--gray-900); letter-spacing:-.5px; white-space:nowrap; overflow:hidden; transition:opacity var(--transition-base),width var(--transition-base); }
     .sidebar.collapsed .logo-text-sidebar { opacity:0; width:0; }
     .sidebar-nav { flex:1; padding:1.25rem .875rem; display:flex; flex-direction:column; gap:.375rem; overflow-y:auto; }
     .nav-item {
       display:flex; align-items:center; gap:.75rem; padding:.7rem .875rem;
-      border-radius:var(--radius-md); color:var(--gray-300); text-decoration:none;
+      border-radius:var(--radius-md); color:var(--gray-700); text-decoration:none;
       transition:all var(--transition-fast); cursor:pointer; border:none; background:transparent; width:100%; text-align:left;
     }
-    .nav-item:hover { background:rgba(255,255,255,.1); color:white; }
-    .nav-item.active { background:var(--primary-green); color:white; box-shadow:var(--shadow-md); }
+    .nav-item:hover { background:#eeeeec; color:var(--gray-900); }
+    .nav-item.active { background:#eeeeec; color:var(--gray-900); box-shadow:var(--shadow-md); border:1px solid var(--gray-200); }
     .nav-icon { font-size:1.2rem; min-width:24px; text-align:center; }
     .nav-content { flex:1; overflow:hidden; transition:opacity var(--transition-base); }
     .nav-label { display:block; font-size:.875rem; font-weight:500; white-space:nowrap; }
@@ -109,8 +110,8 @@
       font-weight:700; font-size:1rem; color:white;
     }
     .user-details { overflow:hidden; transition:opacity var(--transition-base); }
-    .user-name { display:block; font-size:.875rem; font-weight:600; color:white; white-space:nowrap; }
-    .user-role-badge { display:block; font-size:.7rem; color:var(--gray-400); white-space:nowrap; }
+    .user-name { display:block; font-size:.875rem; font-weight:600; color:var(--gray-900); white-space:nowrap; }
+    .user-role-badge { display:block; font-size:.7rem; color:var(--gray-500); white-space:nowrap; }
     .sidebar.collapsed .user-details { opacity:0; width:0; overflow:hidden; }
     .logout-btn {
       width:100%; display:flex; align-items:center; gap:.75rem; padding:.7rem .875rem;
@@ -161,7 +162,7 @@
     .topbar-user:hover { background:var(--gray-100); }
     .topbar-user-avatar {
       width:34px; height:34px;
-      background:linear-gradient(135deg,var(--primary-green),var(--primary-yellow));
+      background:linear-gradient(135deg,#44413f,#1f1f1e);
       border-radius:50%; display:flex; align-items:center; justify-content:center;
       font-weight:700; font-size:.85rem; color:white;
     }
@@ -194,12 +195,12 @@
       width:54px; height:54px; min-width:54px; border-radius:var(--radius-md);
       display:flex; align-items:center; justify-content:center; font-size:1.7rem;
     }
-    .module-card.green .module-icon { background:rgba(27,128,0,.1); color:var(--primary-green); }
-    .module-card.blue .module-icon { background:rgba(59,130,246,.1); color:#3b82f6; }
-    .module-card.purple .module-icon { background:rgba(139,92,246,.1); color:#8b5cf6; }
-    .module-card.orange .module-icon { background:rgba(245,158,11,.1); color:#f59e0b; }
-    .module-card.teal .module-icon { background:rgba(20,184,166,.1); color:#14b8a6; }
-    .module-card.gray .module-icon { background:rgba(107,114,128,.1); color:#6b7280; }
+    .module-card.green .module-icon { background:rgba(31,31,30,.06); color:var(--primary-green); }
+    .module-card.blue .module-icon { background:rgba(108,114,122,.08); color:#6c727a; }
+    .module-card.purple .module-icon { background:rgba(85,85,82,.08); color:#555552; }
+    .module-card.orange .module-icon { background:rgba(180,138,26,.08); color:#b48a1a; }
+    .module-card.teal .module-icon { background:rgba(74,139,92,.08); color:#4a8b5c; }
+    .module-card.gray .module-icon { background:rgba(107,114,128,.08); color:#6b7280; }
     .module-content h3 { font-size:1.05rem; font-weight:600; color:var(--gray-900); margin-bottom:.4rem; }
     .module-content p { font-size:.82rem; color:var(--gray-500); line-height:1.45; margin-bottom:.9rem; }
     .module-btn {
@@ -271,10 +272,10 @@
     .empresa-name { font-weight:500; color:var(--gray-900); }
     .phone-cell { font-family:monospace; font-size:.8rem; }
     .status-badge { display:inline-block; padding:.2rem .6rem; border-radius:var(--radius-sm); font-size:.68rem; font-weight:600; }
-    .status-activo { background:rgba(16,185,129,.1); color:#10b981; }
-    .status-inactivo { background:rgba(239,68,68,.1); color:#ef4444; }
-    .status-pendiente { background:rgba(245,158,11,.1); color:#f59e0b; }
-    .status-revision { background:rgba(59,130,246,.1); color:#3b82f6; }
+    .status-activo { background:rgba(74,139,92,.1); color:#4a8b5c; }
+    .status-inactivo { background:rgba(184,58,58,.1); color:#b83a3a; }
+    .status-pendiente { background:rgba(180,138,26,.1); color:#b48a1a; }
+    .status-revision { background:rgba(108,114,122,.09); color:#6c727a; }
     .actions-header { text-align:center; width:80px; }
     .actions-cell { text-align:center; white-space:nowrap; }
     .action-btn { background:transparent; border:none; cursor:pointer; padding:.25rem .45rem; font-size:.95rem; border-radius:var(--radius-sm); transition:all var(--transition-fast); }
@@ -417,27 +418,27 @@
     </div>
     <nav class="sidebar-nav">
       <button class="nav-item active" onclick="navigate('dashboard',this)">
-        <span class="nav-icon">🏠</span>
+        <span class="nav-icon">◫</span>
         <div class="nav-content"><span class="nav-label">Dashboard</span><span class="nav-desc">Inicio del sistema</span></div>
       </button>
       <button class="nav-item" onclick="navigate('purchase-list',this)">
-        <span class="nav-icon">🛒</span>
+        <span class="nav-icon">▣</span>
         <div class="nav-content"><span class="nav-label">Compra Materiales</span><span class="nav-desc">Proveedores y materiales</span></div>
       </button>
       <button class="nav-item" onclick="navigate('coming',this,'Ventas')">
-        <span class="nav-icon">📈</span>
+        <span class="nav-icon">▤</span>
         <div class="nav-content"><span class="nav-label">Ventas</span><span class="nav-desc">Gestión de clientes</span></div>
       </button>
       <button class="nav-item" onclick="navigate('coming',this,'Ingeniería')">
-        <span class="nav-icon">⚙️</span>
+        <span class="nav-icon">◧</span>
         <div class="nav-content"><span class="nav-label">Ingeniería</span><span class="nav-desc">Proyectos y documentación</span></div>
       </button>
       <button class="nav-item" onclick="navigate('coming',this,'Supervisión')">
-        <span class="nav-icon">🔍</span>
+        <span class="nav-icon">◉</span>
         <div class="nav-content"><span class="nav-label">Supervisión</span><span class="nav-desc">Control de calidad</span></div>
       </button>
       <button class="nav-item" onclick="navigate('coming',this,'Contabilidad')">
-        <span class="nav-icon">💰</span>
+        <span class="nav-icon">▥</span>
         <div class="nav-content"><span class="nav-label">Contabilidad</span><span class="nav-desc">Finanzas y pagos</span></div>
       </button>
     </nav>
@@ -494,10 +495,10 @@
           <h1>Bienvenido</h1>
           <p>Sistema de Gestión – Maestranza Forestal</p>
         </div>
-        <div class="section-title">📦 Módulos del Sistema</div>
+        <div class="section-title">Módulos del Sistema</div>
         <div class="modules-grid">
           <div class="module-card green" onclick="navigate('purchase-list', document.querySelector('.nav-item:nth-child(2)'))">
-            <div class="module-icon">🛒</div>
+            <div class="module-icon">▣</div>
             <div class="module-content">
               <h3>Compra Materiales</h3>
               <p>Gestiona proveedores, cotizaciones y órdenes de compra de materiales</p>
@@ -505,7 +506,7 @@
             </div>
           </div>
           <div class="module-card blue" onclick="navigate('coming', document.querySelector('.nav-item:nth-child(3)'), 'Ventas')">
-            <div class="module-icon">📈</div>
+            <div class="module-icon">▤</div>
             <div class="module-content">
               <h3>Ventas</h3>
               <p>Administra clientes, presupuestos y seguimiento de ventas</p>
@@ -513,7 +514,7 @@
             </div>
           </div>
           <div class="module-card purple" onclick="navigate('coming', document.querySelector('.nav-item:nth-child(4)'), 'Ingeniería')">
-            <div class="module-icon">⚙️</div>
+            <div class="module-icon">◧</div>
             <div class="module-content">
               <h3>Ingeniería</h3>
               <p>Proyectos, planos, especificaciones técnicas y documentación</p>
@@ -521,7 +522,7 @@
             </div>
           </div>
           <div class="module-card orange" onclick="navigate('coming', document.querySelector('.nav-item:nth-child(5)'), 'Supervisión')">
-            <div class="module-icon">🔍</div>
+            <div class="module-icon">◉</div>
             <div class="module-content">
               <h3>Supervisión</h3>
               <p>Control de calidad, inspecciones y auditorías</p>
@@ -529,7 +530,7 @@
             </div>
           </div>
           <div class="module-card teal" onclick="navigate('coming', document.querySelector('.nav-item:nth-child(6)'), 'Contabilidad')">
-            <div class="module-icon">💰</div>
+            <div class="module-icon">▥</div>
             <div class="module-content">
               <h3>Contabilidad</h3>
               <p>Facturación, pagos, balances y reportes financieros</p>
@@ -553,7 +554,7 @@
         <div class="filters-container">
           <div class="search-bar">
             <div class="search-input-wrapper">
-              <span class="search-icon">🔍</span>
+              <span class="search-icon">◉</span>
               <input type="text" class="search-input" id="search-input" placeholder="Buscar por empresa, vendedor, RUT o materiales..." oninput="filterTable()">
             </div>
             <button class="filter-toggle" onclick="toggleFilters()">

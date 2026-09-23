@@ -7,21 +7,21 @@
   <meta name="description" content="Demo interactiva en un solo HTML del proyecto Monitor CESOP con datos ficticios.">
   <style>
     :root {
-      --bg: #f4f7fb;
-      --bg-soft: #eaf2ff;
+      --bg: #fafafa;
+      --bg-soft: #fafafa;
       --panel: #ffffff;
-      --text: #0f172a;
-      --muted: #5b6475;
-      --primary: #0b6a87;
-      --primary-2: #14b8a6;
-      --accent: #ff7a59;
-      --danger: #cc3344;
-      --success: #1f9d73;
-      --warning: #f59e0b;
-      --border: #d9e2ef;
-      --shadow: 0 16px 40px rgba(8, 36, 64, 0.12);
-      --radius: 16px;
-      --radius-sm: 12px;
+      --text: #1f1f1e;
+      --muted: #555552;
+      --primary: #1f1f1e;
+      --primary-2: #333330;
+      --accent: #b48a1a;
+      --danger: #b83a3a;
+      --success: #4a8b5c;
+      --warning: #b48a1a;
+      --border: #e9e9e7;
+      --shadow: 0 10px 26px rgba(31, 31, 30, 0.06);
+      --radius: 12px;
+      --radius-sm: 10px;
       --nav-w: 280px;
       --ease: 220ms cubic-bezier(.2,.8,.2,1);
     }
@@ -30,12 +30,9 @@
 
     body {
       margin: 0;
-      font-family: "Segoe UI", "Trebuchet MS", "Geneva", sans-serif;
+      font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       color: var(--text);
-      background:
-        radial-gradient(circle at 15% -10%, #c8f8ef 0%, transparent 35%),
-        radial-gradient(circle at 90% 10%, #ffe6de 0%, transparent 30%),
-        var(--bg);
+      background: var(--bg);
       min-height: 100vh;
     }
 
@@ -46,32 +43,34 @@
     }
 
     .sidebar {
-      background: linear-gradient(200deg, #04364a, #0b6a87 65%, #13a68f);
-      color: #f7fbff;
+      background: #fafafa;
+      color: var(--text);
       padding: 20px 14px;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow: auto;
-      box-shadow: 14px 0 36px rgba(5, 24, 40, 0.26);
+      box-shadow: 0 0 0 1px rgba(31,31,30,0.04);
+      border-right: 1px solid var(--border);
     }
 
     .brand {
       padding: 12px;
       margin-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid var(--border);
     }
 
     .brand h1 {
       margin: 0;
       font-size: 1.1rem;
       letter-spacing: .4px;
+      color: var(--text);
     }
 
     .brand p {
       margin: 6px 0 0;
       font-size: .86rem;
-      color: #cce5f4;
+      color: var(--muted);
     }
 
     .nav-title {
@@ -79,7 +78,7 @@
       font-size: .74rem;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: #bbd9eb;
+      color: var(--muted);
       font-weight: 700;
     }
 
@@ -91,7 +90,7 @@
       border: 0;
       width: calc(100% - 16px);
       background: transparent;
-      color: #f2fbff;
+      color: var(--text);
       font-size: .95rem;
       padding: 11px 12px;
       border-radius: 11px;
@@ -101,13 +100,15 @@
     }
 
     .nav-link:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: #eeeeec;
+      color: var(--text);
       transform: translateX(2px);
     }
 
     .nav-link.active {
-      background: rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      background: #eeeeec;
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(31, 31, 30, 0.06);
       font-weight: 600;
     }
 
@@ -210,10 +211,10 @@
       margin-top: 6px;
     }
 
-    .bg1 { background: linear-gradient(130deg, #0ea5e9, #0b6a87); color: white; border: none; }
-    .bg2 { background: linear-gradient(130deg, #22c55e, #15803d); color: white; border: none; }
-    .bg3 { background: linear-gradient(130deg, #ef4444, #b91c1c); color: white; border: none; }
-    .bg4 { background: linear-gradient(130deg, #f59e0b, #d97706); color: white; border: none; }
+    .bg1 { background: linear-gradient(130deg, #2a2927, #1f1f1e); color: white; border: none; }
+    .bg2 { background: linear-gradient(130deg, #4a8b5c, #3d6d4a); color: white; border: none; }
+    .bg3 { background: linear-gradient(130deg, #b83a3a, #8e2d2d); color: white; border: none; }
+    .bg4 { background: linear-gradient(130deg, #b48a1a, #86650e); color: white; border: none; }
 
     .panel-wide { grid-column: span 8; }
     .panel-side { grid-column: span 4; }
@@ -224,8 +225,8 @@
       justify-content: space-between;
       gap: 14px;
       align-items: center;
-      background: linear-gradient(135deg, #083e56, #0b6a87 55%, #12a7a8);
-      color: white;
+      background: linear-gradient(135deg, #242321, #1f1f1e);
+      color: #f5f5f4;
     }
 
     .hero .dot {
@@ -277,9 +278,9 @@
     }
 
     .btn:active { transform: translateY(1px); }
-    .btn.primary { background: linear-gradient(130deg, var(--primary), var(--primary-2)); color: white; }
-    .btn.danger { background: var(--danger); color: white; }
-    .btn.soft { background: #e8f3ff; color: #1f4e7a; border: 1px solid #cae0fa; }
+    .btn.primary { background: var(--primary); color: #f5f5f4; }
+    .btn.danger { background: var(--danger); color: #fff; }
+    .btn.soft { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
 
     table {
       width: 100%;
