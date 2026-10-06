@@ -32,10 +32,12 @@ CODETEC - Contacto
             </div>
             <div class="info-content">
               <h4>{{ info.title }}</h4>
-              <p *ngFor="let detail of info.details">{{ detail }}</p>
-              <a *ngIf="info.action" [href]="info.action" target="_blank" class="info-link">
-                Contactar <i class="fas fa-arrow-right"></i>
-              </a>
+              <p *ngFor="let detail of info.details">
+                <a *ngIf="detail.action; else plainDetail" [href]="detail.action" class="info-link">
+                  {{ detail.text }}
+                </a>
+                <ng-template #plainDetail>{{ detail.text }}</ng-template>
+              </p>
             </div>
           </div>
         </div>
@@ -95,7 +97,7 @@ CODETEC - Contacto
                 type="tel" 
                 id="phone"
                 formControlName="phone"
-                placeholder="+34 900 123 456"
+                placeholder="+ 56 9 1234 5678"
                 class="form-control"
                 [class.is-invalid]="hasError('phone')">
               <div class="error-message" *ngIf="hasError('phone')">

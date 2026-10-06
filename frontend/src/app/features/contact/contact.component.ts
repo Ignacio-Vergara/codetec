@@ -17,30 +17,36 @@ export class ContactComponent {
   submitSuccess = false;
   submitError = false;
 
-  contactInfo = [
+  contactInfo: {
+    icon: string;
+    title: string;
+    details: { text: string; action: string | null }[];
+  }[] = [
     {
       icon: 'fas fa-envelope',
-      title: 'Email',
-      details: ['contact@vpsolutions.com'],
-      action: 'mailto:contact@vpsolutions.com'
+      title: 'Correos',
+      details: [
+        { text: 'jurgenfullgraff@gmail.com', action: 'mailto:jurgenfullgraff@gmail.com' },
+        { text: 'vergarapintoi@gmail.com', action: 'mailto:vergarapintoi@gmail.com' },
+      ]
     },
     {
       icon: 'fas fa-phone',
-      title: 'Teléfono',
-      details: ['+34 900 123 456'],
-      action: 'tel:+34900123456'
+      title: 'Teléfonos',
+      details: [
+        { text: '+56 9 7613 9044', action: 'https://wa.me/56976139044' },
+        { text: '+56 9 5986 1294', action: 'https://wa.me/56959861294' }
+      ]
     },
     {
       icon: 'fas fa-map-marker-alt',
       title: 'Ubicación',
-      details: ['Madrid, España'],
-      action: 'https://maps.google.com'
+      details: [{ text: 'Concepcion, Chile', action: 'https://maps.google.com' }]
     },
     {
       icon: 'fas fa-clock',
       title: 'Horario',
-      details: ['Lun - Vie: 9:00 - 18:00'],
-      action: null
+      details: [{ text: 'Lun - Vie: 9:00 - 23:00', action: null }]
     }
   ];
 

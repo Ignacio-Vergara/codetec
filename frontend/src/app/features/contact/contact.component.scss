@@ -96,7 +96,7 @@
   .info-item {
     display: flex;
     gap: $spacing-md;
-    align-items: flex-start;
+    align-items: center;
     padding: $spacing-md;
     background: $bg-primary;
     border-radius: $border-radius-md;
@@ -119,6 +119,9 @@
     }
 
     .info-content {
+      min-width: 0;
+      overflow-wrap: anywhere;
+
       h4 {
         font-family: $font-family-heading;
         font-size: $font-size-sm;
